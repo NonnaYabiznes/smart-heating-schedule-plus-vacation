@@ -6,6 +6,7 @@ import {
   mdiCog,
   mdiDeleteOutline,
   mdiHome,
+  mdiAirplane,
   mdiWalk,
 } from "@mdi/js";
 import { css, html, LitElement, nothing, type PropertyValues } from "lit";
@@ -90,7 +91,7 @@ export class RoomView extends LitElement {
   }
 
   private async _save(data: { enabled?: boolean } & Partial<Record<Profile, WeekSchedule>>) {
-    const profiles = (["home", "away"] as Profile[]).filter((profile) => data[profile]);
+    const profiles = (["home", "away", "vacation"] as Profile[]).filter((profile) => data[profile]);
     this._optimistic = { ...this._optimistic, ...Object.fromEntries(profiles.map((p) => [p, data[p]])) };
     try {
       await saveRoom(this.hass, this.room.entity_id, data);
@@ -233,6 +234,7 @@ export class RoomView extends LitElement {
           .options=${[
             { value: "home", label: this.localize("presence.home"), icon: mdiHome },
             { value: "away", label: this.localize("presence.away"), icon: mdiWalk },
+            { value: "vacation", label: this.localize("presence.vacation"), icon: mdiAirplane },
           ]}
           @value-changed=${(ev: CustomEvent) => {
             this._profile = ev.detail.value;

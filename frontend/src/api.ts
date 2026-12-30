@@ -22,7 +22,7 @@ export const removeRoom = (hass: HomeAssistant, entityId: string) =>
 export const saveRoom = (
   hass: HomeAssistant,
   entityId: string,
-  data: { enabled?: boolean; home?: WeekSchedule; away?: WeekSchedule } & Partial<RoomSettings>,
+  data: { enabled?: boolean; home?: WeekSchedule; away?: WeekSchedule; vacation?: WeekSchedule } & Partial<RoomSettings>,
 ) => hass.callWS({ type: `${DOMAIN}/room/save`, entity_id: entityId, ...data });
 
 /** Put the rooms in this order. */

@@ -9,6 +9,7 @@ export const en = {
     auto: "Auto",
     home: "Home",
     away: "Away",
+    vacation: "Vacation",
     detected_home: "Auto: someone is home",
     detected_away: "Auto: nobody is home",
     detected_unknown: "Auto: presence unknown, using the home schedule",
@@ -55,6 +56,7 @@ export const en = {
     overridden_restore: "It holds until you restore the schedule.",
     presence_home: "Always uses the home schedule, set in the room settings.",
     presence_away: "Always uses the away schedule, set in the room settings.",
+    presence_vacation: "Always uses the vacation schedule, set in the room settings.",
     presence_from: "Home or away from {name}.",
     resume: "Restore schedule",
     schedule_mode: "Schedule mode",
@@ -83,7 +85,7 @@ export const en = {
     presence: "Presence",
     house: "Follow house",
     presence_text:
-      "Follow house uses the Presence control on the overview. Home or Away always use that schedule for this room.",
+      "Follow house uses the Presence control on the overview. Home, Away or Vacation always use that schedule for this room.",
     presence_entity: "Presence entity",
     presence_entity_house: "Same as the house: {name}",
     presence_entity_text:

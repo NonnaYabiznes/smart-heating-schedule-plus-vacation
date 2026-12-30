@@ -82,7 +82,7 @@ export class SegmentControl extends LitElement {
       font-weight: 500;
       justify-content: center;
       min-width: 0;
-      padding: 9px 12px;
+      padding: 9px 4px;
       transition: background-color 0.2s, color 0.2s;
     }
     :host([small]) button {

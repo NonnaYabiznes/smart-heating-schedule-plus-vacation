@@ -8,6 +8,7 @@ import {
   mdiPlus,
   mdiSort,
   mdiThermostat,
+  mdiAirplane,
   mdiWalk,
 } from "@mdi/js";
 import { css, html, LitElement, nothing } from "lit";
@@ -216,6 +217,7 @@ export class OverviewView extends LitElement {
               { value: "auto", label: this.localize("presence.auto"), icon: mdiMapMarkerRadius },
               { value: "home", label: this.localize("presence.home"), icon: mdiHome },
               { value: "away", label: this.localize("presence.away"), icon: mdiWalk },
+              { value: "vacation", label: this.localize("presence.vacation"), icon: mdiAirplane },
             ]}
             @value-changed=${(ev: CustomEvent) =>
               this._call(setPresenceMode(this.hass, ev.detail.value as PresenceMode))}
@@ -285,7 +287,7 @@ export class OverviewView extends LitElement {
           <span class="secondary area"
             >${area ?? this.localize("overview.no_area")}${ownProfile
               ? html` · <span class="own-profile"
-                    ><ha-svg-icon .path=${profile === "away" ? mdiWalk : mdiHome}></ha-svg-icon>${this.localize(
+                    ><ha-svg-icon .path=${profile === "vacation" ? mdiAirplane : profile === "away" ? mdiWalk : mdiHome}></ha-svg-icon>${this.localize(
                       `presence.${profile}`,
                     )}</span
                   >`

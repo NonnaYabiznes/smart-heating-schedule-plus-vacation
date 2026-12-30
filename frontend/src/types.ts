@@ -1,6 +1,6 @@
 export const DOMAIN = "smart_heating_schedule";
 
-export type Profile = "home" | "away";
+export type Profile = "home" | "away" | "vacation";
 export type PresenceMode = "auto" | Profile;
 /** A room follows the house, or uses its home or away schedule. */
 export type RoomPresence = "house" | Profile;
@@ -49,6 +49,7 @@ export interface Room extends RoomSettings {
   enabled: boolean;
   home: WeekSchedule;
   away: WeekSchedule;
+  vacation: WeekSchedule;
   presence: RoomPresence;
   status: RoomStatus;
 }

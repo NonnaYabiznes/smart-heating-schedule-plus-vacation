@@ -1,4 +1,4 @@
-import { mdiAccount, mdiHome, mdiHomeGroup, mdiThermometer, mdiWalk } from "@mdi/js";
+import { mdiAirplane, mdiAccount, mdiHome, mdiHomeGroup, mdiThermometer, mdiWalk } from "@mdi/js";
 import { css, html, LitElement, nothing, type PropertyValues } from "lit";
 import { property, state } from "lit/decorators.js";
 
@@ -96,6 +96,7 @@ export class RoomSettingsDialog extends LitElement {
               { value: "house", label: this.localize("settings.house"), icon: mdiHomeGroup },
               { value: "home", label: this.localize("presence.home"), icon: mdiHome },
               { value: "away", label: this.localize("presence.away"), icon: mdiWalk },
+              { value: "vacation", label: this.localize("presence.vacation"), icon: mdiAirplane },
             ]}
             @value-changed=${(ev: CustomEvent) => this._setPresence(ev.detail.value)}
           ></shs-segment-control>
