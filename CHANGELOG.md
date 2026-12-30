@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- **Vacation mode**: a third schedule with its own tab, selectable for the house or a single room. Auto never switches to it. Existing rooms start with a copy of their Away schedule.
+
 ## 0.3.0 (2026-12-14)
 
 ### New
