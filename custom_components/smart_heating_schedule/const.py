@@ -37,14 +37,15 @@ PRESENCE_DEBOUNCE: Final = 5
 
 PROFILE_HOME: Final = "home"
 PROFILE_AWAY: Final = "away"
-PROFILES: Final = [PROFILE_HOME, PROFILE_AWAY]
+PROFILE_VACATION: Final = "vacation"
+PROFILES: Final = [PROFILE_HOME, PROFILE_AWAY, PROFILE_VACATION]
 
 PRESENCE_AUTO: Final = "auto"
-PRESENCE_MODES: Final = [PRESENCE_AUTO, PROFILE_HOME, PROFILE_AWAY]
+PRESENCE_MODES: Final = [PRESENCE_AUTO, *PROFILES]
 
 # A room's own presence: follow the house, or force a profile for this room only.
 ROOM_PRESENCE_HOUSE: Final = "house"
-ROOM_PRESENCE_MODES: Final = [ROOM_PRESENCE_HOUSE, PROFILE_HOME, PROFILE_AWAY]
+ROOM_PRESENCE_MODES: Final = [ROOM_PRESENCE_HOUSE, *PROFILES]
 
 # What a manual change on a thermostat does.
 MANUAL_NEXT_BLOCK: Final = "next_block"

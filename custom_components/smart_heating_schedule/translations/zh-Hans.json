@@ -36,7 +36,8 @@
         "state": {
           "auto": "自动",
           "home": "在家",
-          "away": "离家"
+          "away": "离家",
+          "vacation": "度假"
         }
       },
       "room_presence": {
@@ -44,7 +45,8 @@
         "state": {
           "house": "跟随全屋",
           "home": "在家",
-          "away": "离家"
+          "away": "离家",
+          "vacation": "度假"
         }
       }
     },
@@ -53,7 +55,8 @@
         "name": "当前日程",
         "state": {
           "home": "在家",
-          "away": "离家"
+          "away": "离家",
+          "vacation": "度假"
         }
       },
       "scheduled_temperature": {
@@ -139,6 +142,10 @@
         "away": {
           "name": "离家日程",
           "description": "无人在家时使用的每周日程。"
+        },
+        "vacation": {
+          "name": "度假日程",
+          "description": "度假期间的每周日程。"
         }
       }
     }

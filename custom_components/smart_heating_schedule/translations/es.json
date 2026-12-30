@@ -36,7 +36,8 @@
         "state": {
           "auto": "Auto",
           "home": "En casa",
-          "away": "Fuera"
+          "away": "Fuera",
+          "vacation": "Vacaciones"
         }
       },
       "room_presence": {
@@ -44,7 +45,8 @@
         "state": {
           "house": "Como la casa",
           "home": "En casa",
-          "away": "Fuera"
+          "away": "Fuera",
+          "vacation": "Vacaciones"
         }
       }
     },
@@ -53,7 +55,8 @@
         "name": "Horario activo",
         "state": {
           "home": "En casa",
-          "away": "Fuera"
+          "away": "Fuera",
+          "vacation": "Vacaciones"
         }
       },
       "scheduled_temperature": {
@@ -139,6 +142,10 @@
         "away": {
           "name": "Horario Fuera",
           "description": "El horario semanal que se usa cuando no hay nadie en casa."
+        },
+        "vacation": {
+          "name": "Horario de vacaciones",
+          "description": "El horario semanal durante las vacaciones."
         }
       }
     }

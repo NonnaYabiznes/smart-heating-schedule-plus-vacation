@@ -583,6 +583,7 @@ class ScheduleEngine:
         enabled: bool | None = None,
         home: WeekSchedule | None = None,
         away: WeekSchedule | None = None,
+        vacation: WeekSchedule | None = None,
         settings: dict[str, Any] | None = None,
     ) -> RoomSchedule:
         """Change a room's schedule, enabled flag and/or settings.
@@ -598,6 +599,8 @@ class ScheduleEngine:
             room.home = home
         if away is not None:
             room.away = away
+        if vacation is not None:
+            room.vacation = vacation
         for key, value in (settings or {}).items():
             setattr(room, key, value)
         self.store.async_schedule_save()
@@ -623,7 +626,9 @@ class ScheduleEngine:
             await self.async_evaluate(room.entity_id, Reason.EDIT)
             return
         await self.async_update_room(
-            room.entity_id, enabled=room.enabled, home=room.home, away=room.away
+            room.entity_id, enabled=room.enabled, home=room.home,
+            away=room.away,
+            vacation=room.vacation,
         )
 
     async def async_copy_room(self, source: str, targets: list[str]) -> None:
@@ -639,6 +644,7 @@ class ScheduleEngine:
                     enabled=existing.enabled if existing else True,
                     home=deepcopy(room.home),
                     away=deepcopy(room.away),
+                    vacation=deepcopy(room.vacation),
                 )
             )
 

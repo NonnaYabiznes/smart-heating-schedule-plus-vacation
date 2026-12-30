@@ -16,6 +16,7 @@ from .const import (
     DOMAIN,
     PRESENCE_MODES,
     PROFILE_AWAY,
+    PROFILE_VACATION,
     PROFILE_HOME,
     ROOM_PRESENCE_MODES,
     SIGNAL_UPDATED,
@@ -133,6 +134,7 @@ async def ws_remove_room(
         vol.Optional("enabled"): bool,
         vol.Optional(PROFILE_HOME): dict,
         vol.Optional(PROFILE_AWAY): dict,
+        vol.Optional(PROFILE_VACATION): dict,
         **ROOM_SETTINGS_SCHEMA.schema,
     }
 )
@@ -146,9 +148,14 @@ async def ws_save_room(
     async def action(engine: ScheduleEngine) -> dict[str, Any]:
         home = week_from_dict(msg[PROFILE_HOME]) if PROFILE_HOME in msg else None
         away = week_from_dict(msg[PROFILE_AWAY]) if PROFILE_AWAY in msg else None
+        vacation = (
+            week_from_dict(msg[PROFILE_VACATION]) if PROFILE_VACATION in msg else None
+        )
         settings = {key: value for key, value in msg.items() if key in ROOM_SETTINGS}
         room = await engine.async_update_room(
-            msg["entity_id"], enabled=msg.get("enabled"), home=home, away=away, settings=settings
+            msg["entity_id"], enabled=msg.get("enabled"), home=home, away=away,
+            vacation=vacation,
+            settings=settings,
         )
         return room.as_dict()
 

@@ -63,6 +63,7 @@ class ScheduleStore:
             if stored_unit != self.unit:
                 room.home = convert_week(room.home, stored_unit, self.unit)
                 room.away = convert_week(room.away, stored_unit, self.unit)
+                room.vacation = convert_week(room.vacation, stored_unit, self.unit)
                 converted = True
             self.rooms[room.entity_id] = room
 

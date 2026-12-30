@@ -27,6 +27,7 @@ from .const import (
     PRESENCE_DOMAINS,
     PROFILE_AWAY,
     PROFILE_HOME,
+    PROFILE_VACATION,
     SLOT_MINUTES,
     WEEKDAYS,
 )
@@ -81,6 +82,7 @@ class RoomSchedule:
     enabled: bool
     home: WeekSchedule
     away: WeekSchedule = field(repr=False)
+    vacation: WeekSchedule = field(repr=False)
     # Decides home/away for this room instead of the house's presence entity.
     presence_entity: str | None = None
     # What a manual change does: hold until the next block, for a while, or
@@ -93,6 +95,8 @@ class RoomSchedule:
 
     def week(self, profile: str) -> WeekSchedule:
         """Return the week schedule for a profile."""
+        if profile == PROFILE_VACATION:
+            return self.vacation
         return self.away if profile == PROFILE_AWAY else self.home
 
     def settings_dict(self) -> dict[str, Any]:
@@ -111,6 +115,7 @@ class RoomSchedule:
             "enabled": self.enabled,
             PROFILE_HOME: self.home.as_dict(),
             PROFILE_AWAY: self.away.as_dict(),
+            PROFILE_VACATION: self.vacation.as_dict(),
             **self.settings_dict(),
         }
 
@@ -219,6 +224,8 @@ def room_from_dict(data: dict[str, Any]) -> RoomSchedule:
         enabled=bool(data.get("enabled", True)),
         home=week_from_dict(data[PROFILE_HOME]),
         away=week_from_dict(data[PROFILE_AWAY]),
+        # Schedules stored before vacation existed start with a copy of away.
+        vacation=week_from_dict(data.get(PROFILE_VACATION, data[PROFILE_AWAY])),
         **settings,
     )
 
@@ -226,7 +233,7 @@ def room_from_dict(data: dict[str, Any]) -> RoomSchedule:
 def default_week(profile: str, unit: str) -> WeekSchedule:
     """Return the default week schedule for a profile in a unit."""
     fahrenheit = unit == UnitOfTemperature.FAHRENHEIT
-    if profile == PROFILE_AWAY:
+    if profile in (PROFILE_AWAY, PROFILE_VACATION):
         template = _DEFAULT_AWAY_F if fahrenheit else _DEFAULT_AWAY_C
     else:
         template = _DEFAULT_HOME_F if fahrenheit else _DEFAULT_HOME_C
@@ -244,6 +251,7 @@ def default_room(entity_id: str, unit: str) -> RoomSchedule:
         enabled=True,
         home=default_week(PROFILE_HOME, unit),
         away=default_week(PROFILE_AWAY, unit),
+        vacation=default_week(PROFILE_VACATION, unit),
     )
 
 

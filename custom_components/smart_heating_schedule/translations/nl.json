@@ -36,7 +36,8 @@
         "state": {
           "auto": "Automatisch",
           "home": "Thuis",
-          "away": "Afwezig"
+          "away": "Afwezig",
+          "vacation": "Vakantie"
         }
       },
       "room_presence": {
@@ -44,7 +45,8 @@
         "state": {
           "house": "Zoals het huis",
           "home": "Thuis",
-          "away": "Afwezig"
+          "away": "Afwezig",
+          "vacation": "Vakantie"
         }
       }
     },
@@ -53,7 +55,8 @@
         "name": "Actief schema",
         "state": {
           "home": "Thuis",
-          "away": "Afwezig"
+          "away": "Afwezig",
+          "vacation": "Vakantie"
         }
       },
       "scheduled_temperature": {
@@ -139,6 +142,10 @@
         "away": {
           "name": "Afwezig-schema",
           "description": "Het weekschema dat geldt als er niemand thuis is."
+        },
+        "vacation": {
+          "name": "Vakantieschema",
+          "description": "Het weekschema tijdens de vakantie."
         }
       }
     }

@@ -20,6 +20,8 @@ from .const import (
     DOMAIN,
     PROFILE_AWAY,
     PROFILE_HOME,
+    PROFILE_VACATION,
+    PROFILES,
     SERVICE_GET_SCHEDULE,
     SERVICE_RESUME_SCHEDULE,
     SERVICE_SET_SCHEDULE,
@@ -34,6 +36,7 @@ SET_SCHEDULE_SCHEMA = vol.Schema(
         vol.Optional("enabled"): cv.boolean,
         vol.Optional(PROFILE_HOME): dict,
         vol.Optional(PROFILE_AWAY): dict,
+        vol.Optional(PROFILE_VACATION): dict,
     }
 )
 
@@ -71,6 +74,7 @@ def async_setup_services(hass: HomeAssistant) -> None:
             "enabled": data["enabled"],
             PROFILE_HOME: data[PROFILE_HOME],
             PROFILE_AWAY: data[PROFILE_AWAY],
+            PROFILE_VACATION: data[PROFILE_VACATION],
             "unit": engine.store.unit,
         }
 
@@ -80,7 +84,7 @@ def async_setup_services(hass: HomeAssistant) -> None:
         try:
             weeks = {
                 profile: week_from_dict(call.data[profile])
-                for profile in (PROFILE_HOME, PROFILE_AWAY)
+                for profile in PROFILES
                 if profile in call.data
             }
         except vol.Invalid as err:
@@ -94,6 +98,7 @@ def async_setup_services(hass: HomeAssistant) -> None:
             room.enabled = call.data.get("enabled", True)
             room.home = weeks.get(PROFILE_HOME, room.home)
             room.away = weeks.get(PROFILE_AWAY, room.away)
+            room.vacation = weeks.get(PROFILE_VACATION, room.vacation)
             await engine.async_set_room(room)
             return
         await engine.async_update_room(
@@ -101,6 +106,7 @@ def async_setup_services(hass: HomeAssistant) -> None:
             enabled=call.data.get("enabled"),
             home=weeks.get(PROFILE_HOME),
             away=weeks.get(PROFILE_AWAY),
+            vacation=weeks.get(PROFILE_VACATION),
         )
 
     hass.services.async_register(DOMAIN, SERVICE_RESUME_SCHEDULE, resume_schedule)

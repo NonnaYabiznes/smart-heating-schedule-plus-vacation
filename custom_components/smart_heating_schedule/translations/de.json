@@ -36,7 +36,8 @@
         "state": {
           "auto": "Automatisch",
           "home": "Zuhause",
-          "away": "Abwesend"
+          "away": "Abwesend",
+          "vacation": "Urlaub"
         }
       },
       "room_presence": {
@@ -44,7 +45,8 @@
         "state": {
           "house": "Wie das Haus",
           "home": "Zuhause",
-          "away": "Abwesend"
+          "away": "Abwesend",
+          "vacation": "Urlaub"
         }
       }
     },
@@ -53,7 +55,8 @@
         "name": "Aktiver Zeitplan",
         "state": {
           "home": "Zuhause",
-          "away": "Abwesend"
+          "away": "Abwesend",
+          "vacation": "Urlaub"
         }
       },
       "scheduled_temperature": {
@@ -139,6 +142,10 @@
         "away": {
           "name": "Abwesend-Zeitplan",
           "description": "Der Wochenzeitplan, wenn niemand zu Hause ist."
+        },
+        "vacation": {
+          "name": "Urlaub-Zeitplan",
+          "description": "Der Wochenzeitplan während des Urlaubs."
         }
       }
     }

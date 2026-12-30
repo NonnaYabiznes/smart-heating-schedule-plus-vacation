@@ -30,7 +30,7 @@ from .const import (
     DOMAIN,
     PRESENCE_DOMAINS,
     PROFILE_HOME,
-    PROFILES,
+    PROFILE_AWAY,
     TITLE,
 )
 
@@ -41,7 +41,7 @@ OPTIONS_SCHEMA = vol.Schema(
         ),
         vol.Required(CONF_PRESENCE_ON_STATE): SelectSelector(
             SelectSelectorConfig(
-                options=PROFILES,
+                options=[PROFILE_HOME, PROFILE_AWAY],
                 mode=SelectSelectorMode.LIST,
                 translation_key=CONF_PRESENCE_ON_STATE,
             )

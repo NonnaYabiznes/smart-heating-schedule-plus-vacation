@@ -36,7 +36,8 @@
         "state": {
           "auto": "Auto",
           "home": "W domu",
-          "away": "Poza domem"
+          "away": "Poza domem",
+          "vacation": "Urlop"
         }
       },
       "room_presence": {
@@ -44,7 +45,8 @@
         "state": {
           "house": "Jak cały dom",
           "home": "W domu",
-          "away": "Poza domem"
+          "away": "Poza domem",
+          "vacation": "Urlop"
         }
       }
     },
@@ -53,7 +55,8 @@
         "name": "Aktywny harmonogram",
         "state": {
           "home": "W domu",
-          "away": "Poza domem"
+          "away": "Poza domem",
+          "vacation": "Urlop"
         }
       },
       "scheduled_temperature": {
@@ -139,6 +142,10 @@
         "away": {
           "name": "Harmonogram Poza domem",
           "description": "Tygodniowy harmonogram używany, gdy nikogo nie ma w domu."
+        },
+        "vacation": {
+          "name": "Harmonogram Urlop",
+          "description": "Tygodniowy harmonogram podczas urlopu."
         }
       }
     }

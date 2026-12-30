@@ -36,7 +36,8 @@
         "state": {
           "auto": "Auto",
           "home": "Home",
-          "away": "Away"
+          "away": "Away",
+          "vacation": "Vacation"
         }
       },
       "room_presence": {
@@ -44,7 +45,8 @@
         "state": {
           "house": "Follow house",
           "home": "Home",
-          "away": "Away"
+          "away": "Away",
+          "vacation": "Vacation"
         }
       }
     },
@@ -53,7 +55,8 @@
         "name": "Active schedule",
         "state": {
           "home": "Home",
-          "away": "Away"
+          "away": "Away",
+          "vacation": "Vacation"
         }
       },
       "scheduled_temperature": {
@@ -139,6 +142,10 @@
         "away": {
           "name": "Away schedule",
           "description": "The week schedule used when nobody is home."
+        },
+        "vacation": {
+          "name": "Vacation schedule",
+          "description": "The weekly schedule during vacation."
         }
       }
     }

@@ -36,7 +36,8 @@
         "state": {
           "auto": "Automático",
           "home": "Em casa",
-          "away": "Fora"
+          "away": "Fora",
+          "vacation": "Férias"
         }
       },
       "room_presence": {
@@ -44,7 +45,8 @@
         "state": {
           "house": "Como a casa",
           "home": "Em casa",
-          "away": "Fora"
+          "away": "Fora",
+          "vacation": "Férias"
         }
       }
     },
@@ -53,7 +55,8 @@
         "name": "Programação ativa",
         "state": {
           "home": "Em casa",
-          "away": "Fora"
+          "away": "Fora",
+          "vacation": "Férias"
         }
       },
       "scheduled_temperature": {
@@ -139,6 +142,10 @@
         "away": {
           "name": "Programação Fora",
           "description": "A programação semanal usada quando não há ninguém em casa."
+        },
+        "vacation": {
+          "name": "Programação de férias",
+          "description": "A programação semanal durante as férias."
         }
       }
     }
